@@ -1,0 +1,27 @@
+@if(userDetailState(); as state) { @if (state.status === 'loading') {
+
+<p>Loading users...</p>
+} @else if (state.status === 'error') {
+
+<p class="text-red-500">{{ state.error}}</p>
+} @else {
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Email</th>
+      <th>Username</th>
+      <th>Address</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr [routerLink]="'/user'">
+      <td>{{ state.data.name }}</td>
+      <td>{{ state.data.email }}</td>
+      <td>{{ state.data.username }}</td>
+      <td>{{ state.data.address.street }}</td>
+    </tr>
+  </tbody>
+</table>
+} }

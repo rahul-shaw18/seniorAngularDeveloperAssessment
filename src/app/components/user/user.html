@@ -1,0 +1,37 @@
+<input class="border" type="text" [formControl]="inputControl" />
+
+@if(usersState(); as state) { @if (state.status === 'loading') {
+
+<p>Loading users...</p>
+} @else if (state.status === 'error') {
+
+<p class="text-red-500">{{ state.error }}</p>
+} @else {
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Email</th>
+      <th>Username</th>
+      <th>Address</th>
+      <th>Role</th>
+      <th>Status</th>
+      <th>Join Date</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    @for (user of state.data | userFilter: inputText(); track user.id) {
+    <tr [routerLink]="'' + user.id">
+      <td>{{ user.name }}</td>
+      <td>{{ user.email }}</td>
+      <td>{{ user.username }}</td>
+      <td>{{ user.address.street }}</td>
+      <td>{{ user.role }}</td>
+      <td>{{ user.status }}</td>
+      <td>{{ user.joinDate }}</td>
+    </tr>
+    }
+  </tbody>
+</table>
+} }
